@@ -210,6 +210,11 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px s
 .form button{width:100%;cursor:pointer;font:inherit;font-weight:500;margin-top:4px}
 .form small{display:block;margin-top:14px;font-size:.8rem;color:var(--on-dark-muted);line-height:1.5}
 .form small a{color:var(--on-dark)}
+.form-status{display:none;margin-top:14px;padding:14px 16px;border-radius:8px;font-size:.92rem;line-height:1.5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--on-dark)}
+.form-status.show{display:block}
+.form-status.err{border-color:#d98a7a;background:rgba(217,138,122,.12)}
+.form-status a.btn{display:inline-block;margin-top:10px;width:auto}
+.form button[disabled]{opacity:.7;cursor:wait}
 
 /* credentials */
 .creds{border-bottom:1px solid var(--line)}
@@ -729,6 +734,7 @@ footer.site .brand small{color:var(--on-dark-muted)}
         <label for="f-job">Project details</label>
         <textarea id="f-job" name="job" rows="3"></textarea>
         <button class="btn btn-gold" type="submit">Send request</button>
+        <div class="form-status" id="quote-status" role="status" aria-live="polite"></div>
         <small>By sending this form you agree that we may use your details to respond to your enquiry, as explained in our <a href="privacy.html">Privacy & Cookies Policy</a>. We never sell your data or send marketing without your consent.</small>
       </form>
     </div>
@@ -803,6 +809,46 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 if(!('IntersectionObserver' in window)||reduce){return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.5});
 [].forEach.call(vs,function(v){io.observe(v)})})();
+</script>
+<script>
+/* Quote form: send in the background so customers aren't left on a frozen page while FormSubmit is slow.
+   Success -> thanks page. Slow -> reassure + WhatsApp option. Failure -> WhatsApp with their details prefilled. */
+(function(){
+  var f=document.getElementById('quote'); if(!f||!window.fetch) return;
+  var st=document.getElementById('quote-status'), btn=f.querySelector('button[type=submit]');
+  var WA='https://wa.me/447346818846?text=';
+  function waLink(d){
+    var t='Hi HandyMatt, I\'d like a quote.\nName: '+(d.name||'')+'\nPhone: '+(d.phone||'')+'\nPostcode: '+(d.postcode||'')+'\nProject: '+(d.type||'')+(d.job?'\nDetails: '+d.job:'');
+    return WA+encodeURIComponent(t);
+  }
+  function show(html,err){st.innerHTML=html;st.className='form-status show'+(err?' err':'');}
+  f.addEventListener('submit',function(e){
+    if(f._honey && f._honey.value) return; // bots
+    e.preventDefault();
+    var d={}; new FormData(f).forEach(function(v,k){d[k]=v;});
+    btn.disabled=true; btn.textContent='Sending…';
+    show('Sending your request…');
+    var slow=setTimeout(function(){
+      show('Still sending: this can take up to a minute. Please keep this page open.<br>In a hurry? <a class="btn btn-gold" target="_blank" rel="noopener" href="'+waLink(d)+'">Send it on WhatsApp instead</a>');
+    },6000);
+    var ctl=window.AbortController?new AbortController():null;
+    var hard=setTimeout(function(){ if(ctl) ctl.abort(); },120000);
+    fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{
+      method:'POST', keepalive:false, signal:ctl?ctl.signal:undefined,
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(d)
+    }).then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(x){
+      clearTimeout(slow); clearTimeout(hard);
+      if(x.ok && String(x.j.success)==='true'){ window.location.href=(f._next&&f._next.value)||'thanks.html'; }
+      else throw new Error((x.j&&x.j.message)||'failed');
+    }).catch(function(){
+      clearTimeout(slow); clearTimeout(hard);
+      btn.disabled=false; btn.textContent='Send request';
+      show('Sorry, your request didn\'t go through. Please send it on WhatsApp, your details are already filled in:<br><a class="btn btn-gold" target="_blank" rel="noopener" href="'+waLink(d)+'">Send on WhatsApp</a><br><small>Or email <a href="mailto:info@handymattlondon.com">info@handymattlondon.com</a></small>',true);
+    });
+  });
+})();
 </script>
 </body>
 </html>
