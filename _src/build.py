@@ -246,10 +246,10 @@ def includes_list(items):
 
 # ---------------------------------------------------------------- HOME
 def build_home():
-    slides = ['ac-banquette.jpg','hero-5.jpg','ac-restaurant-oven.jpg','hero-6.jpg','ac-dining-room.jpg','w-tv-unit.jpg']
+    slides = ['ac-banquette.jpg','bp-kitchen-island-marble.jpg','ac-restaurant-oven.jpg','bp-dressing-room.jpg','ac-dining-room.jpg','hero-5.jpg']
     sl = ''.join(f'<img src="{W}{f}" alt=""{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}>' for i, f in enumerate(slides))
     clients = ''.join((f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' if u else f'<span>{E(n)}</span>') for n, u in CLIENTS)
-    projects = ['ac-shopfront.jpg','w-tv-unit.jpg','ac-pizza-oven.jpg','ba-green-kitchen.jpg','ac-banquette.jpg','ba-eaves-wardrobes.jpg','g-shower.jpg','w-herringbone.jpg']
+    projects = ['ac-shopfront.jpg','bp-dressing-room.jpg','ac-pizza-oven.jpg','bp-kitchen-sage-full.jpg','ac-banquette.jpg','bp-eaves-wardrobes-panelled.jpg','bp-kitchen-island-marble.jpg','w-tv-unit.jpg']
     ig = ''.join(f'<img src="{W}{f}" alt="" loading="lazy">' for f in ['ac-dining-room.jpg','w-window-seat.jpg','ac-bar-station.jpg','w-green-kitchen.jpg'])
     body = f'''<section class="hero">
   <div class="slides" aria-hidden="true">{sl}</div>
