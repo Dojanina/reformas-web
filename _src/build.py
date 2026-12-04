@@ -415,7 +415,11 @@ def build_sectors():
   <img src="{W}ac-shopfront.jpg" alt="Alley Cats Pizza shopfront" loading="lazy">
   <div class="txt"><span class="badge">Featured client</span><h3>Alley Cats Pizza</h3><p>Fit-out works, repairs and ongoing maintenance for their London restaurants, planned around service.</p>
   <a class="btn btn-gold" style="margin-top:26px" href="/projects/alley-cats-pizza/">View the project</a></div></div>
-  <p style="margin-top:22px;color:var(--muted)">Also trusted by Chotto Matte for maintenance and repair work delivered with minimal disruption to guests.</p>
+  <h2 style="margin-top:64px;font-size:clamp(1.7rem,3vw,2.3rem)">Also trusted by</h2>
+  <div class="partners">
+    <a href="https://chotto-matte.com/london/" target="_blank" rel="noopener"><h3>Chotto Matte</h3><p>Maintenance and repair work delivered to a premium standard, planned around service with minimal disruption to guests.</p><span class="more" style="margin-top:14px">chotto-matte.com</span></a>
+    <div style="padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:#fff"><h3 style="margin-bottom:8px">Noble Restaurant</h3><p style="color:var(--muted);font-size:.95rem">Maintenance and repair work carried out around opening hours, so the restaurant keeps running smoothly.</p></div>
+  </div>
 </div></section>''' + steps_block(s['steps'], 'Opening a venue', 'Want to open a café, bar or restaurant?', dark=True)
         quote = ''
         if s.get('quote'):

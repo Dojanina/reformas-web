@@ -196,7 +196,7 @@ SECTORS = [
     blurb='Fit-outs, bespoke bars and counters, and maintenance planned around service.',
     card=W+'ac-dining-room.jpg', hero=W+'ac-banquette.jpg',
     title='Restaurant, Bar & Café Fit-Outs and Maintenance in London',
-    meta='Hospitality fit-outs and maintenance in London: opening a café or restaurant, floor plans and operational flow, bespoke bars and counters, plumbing, electrics and gas, out-of-hours repairs. Trusted by Alley Cats Pizza.',
+    meta='Hospitality fit-outs and maintenance in London: opening a café or restaurant, floor plans and operational flow, bespoke bars and counters, plumbing, electrics and gas, out-of-hours repairs. Trusted by Alley Cats Pizza, Chotto Matte and Noble Restaurant.',
     h1='Hospitality', intro='We know how busy venues work because we keep them running. Fit-outs, bespoke joinery and maintenance, planned around your service.',
     body=['Restaurants, bars and cafés cannot close for repairs. Every job we do for hospitality clients is planned around trading hours, with early-morning, late-night and closing-day working, fast response to urgent issues and clear reports afterwards.',
           'And if you are opening a new venue, we can help from the very first idea: the floor plan, the operational flow for staff and customers, bespoke counters and bars from our own workshop, and all the services behind them.'],
@@ -282,7 +282,7 @@ PROJECTS = [
 ]
 CATS = [('all','All'),('alleycats','Alley Cats Pizza'),('bespoke','Bespoke joinery'),('kitchens-bathrooms','Kitchens & bathrooms'),('commercial','Commercial'),('exterior','Flooring & exterior')]
 
-CLIENTS = [('Alley Cats Pizza','https://www.alleycatspizza.co.uk/'),('Chotto Matte','https://chotto-matte.com/london/'),('Noble',None)]
+CLIENTS = [('Alley Cats Pizza','https://www.alleycatspizza.co.uk/'),('Chotto Matte','https://chotto-matte.com/london/'),('Noble Restaurant',None)]
 
 AREAS = ['Marylebone','Soho','Mayfair','Fitzrovia','Chelsea','Kensington','Notting Hill','Fulham','Battersea','Clapham','Wandsworth','Putney','Wimbledon','Richmond','Kingston','New Malden','Sutton','Cheam','Worcester Park','Epsom']
 
