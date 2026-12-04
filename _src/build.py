@@ -9,6 +9,9 @@ from content import *
 
 SITE = 'https://www.handymattlondon.com'
 TODAY = datetime.date.today().isoformat()
+import hashlib
+def _h(f): return hashlib.md5(open(os.path.join(ROOT, 'assets', f), 'rb').read()).hexdigest()[:8]
+CSSV, JSV = _h('site.css'), _h('site.js')
 E = html.escape
 SVC = {s['slug']: s for s in SERVICES}
 SEC = {s['slug']: s for s in SECTORS}
@@ -62,7 +65,7 @@ def head(title, meta, url, img=None, extra='', noindex=False):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={TODAY}">
+<link rel="stylesheet" href="/assets/site.css?v={CSSV}">
 {extra}
 </head>
 '''
@@ -136,7 +139,7 @@ def footer():
 </footer>
 <a class="wa" href="{WA}?text=Hi%20Matt%2C%20I%27d%20like%20a%20quote" target="_blank" rel="noopener" aria-label="Message HandyMatt London on WhatsApp">{WA_SVG}</a>
 <div class="mobilebar"><a href="tel:{PHONE_INT}">Call us</a><a href="/contact/#quote">Free quote</a></div>
-<script src="/assets/site.js?v={TODAY}" defer></script>
+<script src="/assets/site.js?v={JSV}" defer></script>
 '''
 
 def page(path, title, meta, body, active='', img=None, extra='', hero=True, prio='0.8', noindex=False):
