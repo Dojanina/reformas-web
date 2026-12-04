@@ -129,12 +129,12 @@ def footer():
     </div>
     <div><h4>Services</h4><ul>{svc}</ul></div>
     <div><h4>Sectors</h4><ul>{sec}</ul></div>
-    <div><h4>Company</h4><ul><li><a href="/about/">About us</a></li><li><a href="/projects/">Projects</a></li><li><a href="/projects/alley-cats-pizza/">Alley Cats Pizza</a></li><li><a href="/contact/">Contact</a></li><li><a href="/terms.html">Terms & Conditions</a></li><li><a href="/privacy.html">Privacy & Cookies</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/about/">About us</a></li><li><a href="/projects/">Projects</a></li><li><a href="/projects/alley-cats-pizza/">Alley Cats Pizza</a></li><li><a href="/contact/">Contact</a></li><li><a href="/terms.html">Terms & Conditions</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/privacy.html#cookies">Cookies</a></li></ul></div>
     <div><h4>Get in touch</h4><ul><li><a href="tel:{PHONE_INT}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Mon–Fri · 9am–5pm</li><li>Central, West & South West London</li></ul><a class="btn btn-gold" style="margin-top:14px" href="/contact/#quote">Get a quote</a></div>
   </div>
   <div class="wrap bottom">
     <span>© <span id="y">2026</span> Handymatt Ltd, trading as HandyMatt London. Registered in England & Wales, company no. 12439597. VAT no. GB462187876.</span>
-    <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy & Cookies</a> · No cookies used</span>
+    <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/privacy.html#cookies">Cookies: this site uses no cookies</a></span>
   </div>
 </footer>
 <a class="wa" href="{WA}?text=Hi%20Matt%2C%20I%27d%20like%20a%20quote" target="_blank" rel="noopener" aria-label="Message HandyMatt London on WhatsApp">{WA_SVG}</a>
