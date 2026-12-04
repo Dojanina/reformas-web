@@ -108,4 +108,13 @@
   });
 
   var y=d.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
+
+  /* Cookie notice: the site uses no cookies; the 'seen' flag is kept in this browser only */
+  var seen=false; try{seen=localStorage.getItem('hm-cookie-notice')==='1'}catch(e){}
+  if(!seen){
+    var c=d.createElement('div'); c.className='cookie'; c.setAttribute('role','dialog'); c.setAttribute('aria-label','Cookies');
+    c.innerHTML='<b>Cookies</b>This website does not use cookies, analytics or tracking. Read more in our <a href="/privacy.html#cookies">Privacy & Cookies Policy</a>.<br><button type="button" class="btn btn-gold">OK</button>';
+    d.body.appendChild(c); setTimeout(function(){c.classList.add('show')},600);
+    c.querySelector('button').addEventListener('click',function(){try{localStorage.setItem('hm-cookie-notice','1')}catch(e){} c.classList.remove('show'); setTimeout(function(){c.remove()},400)});
+  }
 })();

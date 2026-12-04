@@ -381,3 +381,11 @@ body.locked{overflow:hidden}
   .burger{flex-shrink:0;margin-right:-8px}
 }
 .scroll-cue{display:none}
+
+/* Cookie notice */
+.cookie{position:fixed;left:22px;bottom:22px;z-index:70;max-width:330px;background:var(--dark);color:var(--on-dark);padding:22px 24px;border-radius:var(--radius);box-shadow:0 18px 40px rgba(0,0,0,.3);border-top:3px solid var(--gold);font-size:.9rem;line-height:1.55;transform:translateY(20px);opacity:0;transition:.35s}
+.cookie.show{transform:none;opacity:1}
+.cookie b{display:block;font-family:var(--head);color:#fff;font-size:1.05rem;margin-bottom:6px}
+.cookie a{color:var(--gold-l);text-decoration:underline}
+.cookie .btn{margin-top:14px;padding:11px 26px}
+@media (max-width:700px){.cookie{left:12px;right:12px;bottom:66px;max-width:none}}
