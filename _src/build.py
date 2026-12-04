@@ -184,6 +184,7 @@ def gallery(files, cols='', label_from_projects=True):
             media = f'<img src="{src}" alt="{E(t or "HandyMatt London project")}" loading="lazy">'
         cap = f'<span class="cap">{"<span>"+E(c)+"</span>" if c else ""}<b>{E(t)}</b></span>' if t else ''
         items.append(f'<button type="button" class="pitem rv" data-full="{src}" data-cap="{E(t)}">{media}{cap}</button>')
+    if not cols and len(items) <= 2: cols = 'c2'
     if not cols and len(items) % 3 == 0 and len(items) % 4 != 0: cols = 'c3'
     return f'<div class="pgrid {cols}">' + ''.join(items) + '</div>'
 
@@ -442,6 +443,7 @@ def build_sectors():
 {gallery(s['gallery'])}</div></section>
 <section class="sec"><div class="wrap"><div class="head-row"><div><p class="label">Services</p><h2>How we can help</h2></div><a class="more" href="/services/">All services</a></div>
 <div class="cards c4">{''.join(svc_card(SVC[k]) for k in s['services'][:4])}</div></div></section>
+{related_cases(s['slug'])}
 {quote}
 {faq_block(s['faqs'])}
 {cta_band()}'''
@@ -457,8 +459,12 @@ def build_projects():
         media = (f'<video src="{src}" poster="{W}{f.replace(".mp4", ".jpg")}" muted loop playsinline preload="none" data-auto aria-label="{E(t)}"></video>'
                  if f.endswith('.mp4') else f'<img src="{src}" alt="{E(t)}" loading="lazy">')
         items.append(f'<button type="button" class="pitem" data-cat="{cat}" data-full="{src}" data-cap="{E(t)}">{media}<span class="cap"><span>{E(c)}</span><b>{E(t)}</b></span></button>')
-    cases = ''.join(f'''<div class="feature-client rv" style="margin-bottom:40px"><img src="{c['hero']}" alt="{E(c['name'])}" loading="lazy">
-  <div class="txt"><span class="badge">Case study</span><h3>{E(c['name'])}</h3><p>{E(c['intro'])}</p><a class="btn btn-gold" style="margin-top:26px" href="/projects/{c['slug']}/">View the project</a></div></div>''' for c in CASES)
+    c0 = CASES[0]
+    cases = f'''<div class="feature-client rv" style="margin-bottom:56px"><img src="{c0['hero']}" alt="{E(c0['name'])}" loading="lazy">
+  <div class="txt"><span class="badge">Case study</span><h3>{E(c0['name'])}</h3><p>{E(c0['intro'])}</p><a class="btn btn-gold" style="margin-top:26px" href="/projects/{c0['slug']}/">View the project</a></div></div>
+<div class="head-row"><div><p class="label">Case studies</p><h2>Featured projects</h2></div></div>
+<div class="cards c3" style="margin-bottom:72px">{''.join(case_card(c) for c in CASES[1:])}</div>
+<div class="head-row"><div><p class="label">Gallery</p><h2>All photos</h2></div></div>'''
     body = banner('Projects', 'Restaurants, homes and commercial spaces across London: designed, made and fitted by our own team.', W + 'ac-booth.jpg',
                   [('Home', '/'), ('Projects', None)], 'Our work')
     body += f'<section class="sec"><div class="wrap">{cases}<div class="filters" role="group" aria-label="Filter projects">{flt}</div><div class="pgrid">{"".join(items)}</div></div></section>' + cta_band('Have a project in mind?')
@@ -466,22 +472,35 @@ def build_projects():
          body, 'projects', img=W + 'ac-banquette.jpg', extra=crumbs_ld([('Home', '/'), ('Projects', '/projects/')]), prio='0.8')
     for c in CASES:
         url = f"/projects/{c['slug']}/"
-        paras = ''.join(f'<p>{E(p)}</p>' for p in c['body'])
         chips = ''.join(f'<a href="/services/{k}/">{E(SVC[k]["name"])}</a>' for k in c['services'])
+        locs = f'<h2>Restaurants we look after</h2><div class="chips">{"".join(f"<span>{E(l)}</span>" for l in c["locations"])}</div>' if c.get('locations') else ''
+        link = f'<p style="margin-top:28px"><a class="more" href="{c["link"]}" target="_blank" rel="noopener">Visit {E(c["name"])}</a></p>' if c.get('link') else ''
+        at, atx = c.get('aside', ('Planning a venue?', 'From the floor plan to opening day, and the maintenance after. Tell us about your project.'))
         body = banner(c['name'], c['intro'], c['hero'], [('Home', '/'), ('Projects', '/projects/'), (c['name'], None)], f"{SEC[c['sector']]['name']} · {c['where']}")
         body += f'''<section class="sec"><div class="wrap body-grid">
   <div class="prose"><p class="big-p">{E(c['body'][0])}</p>{''.join(f'<p>{E(p)}</p>' for p in c['body'][1:])}
-  <h2>Restaurants we look after</h2><div class="chips">{''.join(f'<span>{E(l)}</span>' for l in c.get('locations', []))}</div>
-  <h2>Services</h2><div class="chips">{chips}</div>
-  <p style="margin-top:28px"><a class="more" href="{c['link']}" target="_blank" rel="noopener">Visit {E(c['name'])}</a></p></div>
-  {aside('Planning a venue?', 'From the floor plan to opening day, and the maintenance after. Tell us about your project.')}
+  {locs}<h2>Services</h2><div class="chips">{chips}</div>{link}</div>
+  {aside(at, atx)}
 </div></section>
-<section class="sec soft"><div class="wrap"><div class="head-row"><div><p class="label">Gallery</p><h2>The finished spaces</h2></div></div>{gallery(c['photos'], label_from_projects=False)}</div></section>
-<section class="sec"><div class="wrap"><div class="head-row"><div><p class="label">Behind the scenes</p><h2>During the works</h2></div></div>{gallery(c['build'], label_from_projects=False)}</div></section>
-{steps_block(SEC['hospitality']['steps'], 'Opening a venue', 'Want to open a café, bar or restaurant?', dark=True)}
-{cta_band('Let’s talk about your venue')}'''
+<section class="sec soft"><div class="wrap"><div class="head-row"><div><p class="label">Gallery</p><h2>The project</h2></div></div>{gallery(c['photos'], label_from_projects=False)}</div></section>'''
+        if c.get('build'):
+            body += f'<section class="sec"><div class="wrap"><div class="head-row"><div><p class="label">Behind the scenes</p><h2>During the works</h2></div></div>{gallery(c["build"], label_from_projects=False)}</div></section>'
+        if c['sector'] == 'hospitality':
+            body += steps_block(SEC['hospitality']['steps'], 'Opening a venue', 'Want to open a café, bar or restaurant?', dark=True)
+        others = [o for o in CASES if o['slug'] != c['slug']][:4]
+        body += f'''<section class="sec"><div class="wrap"><div class="head-row"><div><p class="label">More projects</p><h2>Other projects</h2></div><a class="more" href="/projects/">All projects</a></div>
+<div class="cards c4">{''.join(case_card(o) for o in others)}</div></div></section>'''
+        body += cta_band('Let’s talk about your venue' if c['sector'] == 'hospitality' else 'Have a project in mind?')
         extra = crumbs_ld([('Home', '/'), ('Projects', '/projects/'), (c['name'], url)])
         page(f"projects/{c['slug']}/index.html", c['title'] + ' | HandyMatt', c['meta'], body, 'projects', img=c['hero'], extra=extra, prio='0.7')
+
+def related_cases(sec):
+    cs = [c for c in CASES if c['sector'] == sec]
+    if not cs: return ''
+    return f'<section class="sec soft"><div class="wrap"><div class="head-row"><div><p class="label">Case studies</p><h2>Featured projects</h2></div><a class="more" href="/projects/">All projects</a></div><div class="cards c3">{"".join(case_card(c) for c in cs[:6])}</div></div></section>'
+
+def case_card(c):
+    return f'<a class="card rv" href="/projects/{c["slug"]}/"><img src="{c["hero"]}" alt="{E(c["name"])}" loading="lazy"><div class="txt"><h3>{E(c["name"])}</h3><p>{E(c["where"])}</p><span class="more">View project</span></div></a>'
 
 # ---------------------------------------------------------------- ABOUT
 def build_about():

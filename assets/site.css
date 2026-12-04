@@ -389,3 +389,4 @@ body.locked{overflow:hidden}
 .cookie a{color:var(--gold-l);text-decoration:underline}
 .cookie .btn{margin-top:14px;padding:11px 26px}
 @media (max-width:700px){.cookie{left:12px;right:12px;bottom:66px;max-width:none}}
+.pgrid.c2{grid-template-columns:repeat(2,1fr)}
