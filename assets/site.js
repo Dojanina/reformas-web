@@ -81,7 +81,7 @@
     d.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
   }
 
-  /* Quote form: sends in the background (FormSubmit can be slow), with a WhatsApp fallback */
+  /* Quote form: sends in the background via Formspree, with a WhatsApp fallback */
   [].forEach.call(d.querySelectorAll('form.quote-form'),function(f){
     if(!window.fetch)return;
     var st=f.querySelector('.form-status'), btn=f.querySelector('button[type=submit]');
@@ -92,16 +92,16 @@
     }
     function show(html,err){st.innerHTML=html;st.className='form-status show'+(err?' err':'')}
     f.addEventListener('submit',function(e){
-      if(f._honey&&f._honey.value)return;
+      if(f._gotcha&&f._gotcha.value){e.preventDefault();return;}
       e.preventDefault();
       var v={}; new FormData(f).forEach(function(val,k){v[k]=val});
       btn.disabled=true; btn.textContent='Sending…'; show('Sending your request…');
       var slow=setTimeout(function(){show('Still sending: this can take up to a minute. Please keep this page open.<br>In a hurry? <a class="btn btn-gold" target="_blank" rel="noopener" href="'+waLink(v)+'">Send it on WhatsApp instead</a>')},6000);
       var ctl=window.AbortController?new AbortController():null, hard=setTimeout(function(){if(ctl)ctl.abort()},120000);
-      fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(v)})
+      fetch(f.action,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(v)})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
       .then(function(x){clearTimeout(slow);clearTimeout(hard);
-        if(x.ok&&String(x.j.success)==='true'){window.location.href=(f._next&&f._next.value)||'/thanks.html'} else throw new Error('failed')})
+        if(x.ok&&(x.j.ok===true||String(x.j.success)==='true')){window.location.href='/thanks.html'} else throw new Error('failed')})
       .catch(function(){clearTimeout(slow);clearTimeout(hard);btn.disabled=false;btn.textContent='Send request';
         show("Sorry, your request didn't go through. Please send it on WhatsApp, your details are already filled in:<br><a class=\"btn btn-gold\" target=\"_blank\" rel=\"noopener\" href=\""+waLink(v)+"\">Send on WhatsApp</a><br><small>Or email <a href=\"mailto:info@handymattlondon.com\">info@handymattlondon.com</a></small>",true)});
     });

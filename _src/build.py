@@ -190,12 +190,9 @@ def gallery(files, cols='', label_from_projects=True):
 
 def quote_form(heading='Request a quote', h='h2'):
     opts = ''.join(f'<option>{E(s["name"])}</option>' for s in SERVICES)
-    return f'''<form class="form quote-form" id="quote" action="https://formsubmit.co/{EMAIL}" method="POST">
+    return f'''<form class="form quote-form" id="quote" action="https://formspree.io/f/mblylvzr" method="POST">
   <input type="hidden" name="_subject" value="New quote request - handymattlondon.com">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="{SITE}/thanks.html">
-  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
   <{h}>{heading}</{h}>
   <p>Free, no-obligation quotes. We usually reply the same day.</p>
   <div class="row"><div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
