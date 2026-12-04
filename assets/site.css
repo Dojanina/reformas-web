@@ -81,8 +81,8 @@ a:hover .more::after,.more:hover::after{transform:translateX(4px)}
 .site-head:not(.solid) .head-cta .btn:not(.btn-gold){border-color:#fff;color:#fff}
 .burger{display:none;width:44px;height:44px;background:none;border:0;color:inherit;cursor:pointer}
 .burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:.25s}
-@media (max-width:1180px){.head-cta .tel{display:none}}
-@media (max-width:1020px){
+@media (max-width:1320px){.head-cta .tel{display:none}}
+@media (max-width:1180px){
   .menu,.head-cta .btn{display:none}
   .burger{display:block}
   .nav{height:72px}
