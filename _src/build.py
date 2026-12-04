@@ -461,6 +461,7 @@ def build_projects():
         body = banner(c['name'], c['intro'], c['hero'], [('Home', '/'), ('Projects', '/projects/'), (c['name'], None)], f"{SEC[c['sector']]['name']} · {c['where']}")
         body += f'''<section class="sec"><div class="wrap body-grid">
   <div class="prose"><p class="big-p">{E(c['body'][0])}</p>{''.join(f'<p>{E(p)}</p>' for p in c['body'][1:])}
+  <h2>Restaurants we look after</h2><div class="chips">{''.join(f'<span>{E(l)}</span>' for l in c.get('locations', []))}</div>
   <h2>Services</h2><div class="chips">{chips}</div>
   <p style="margin-top:28px"><a class="more" href="{c['link']}" target="_blank" rel="noopener">Visit {E(c['name'])}</a></p></div>
   {aside('Planning a venue?', 'From the floor plan to opening day, and the maintenance after. Tell us about your project.')}
