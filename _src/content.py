@@ -298,7 +298,7 @@ FAQS = [
 # ---------------------------------------------------------------- CASE STUDIES
 CASES = [
   dict(slug='alley-cats-pizza', name='Alley Cats Pizza', sector='hospitality', where='London',
-    locations=['Marylebone','Soho','Paddington','Portobello','Chelsea','Newest opening: South West London'],
+    locations=['Marylebone','Soho','Paddington','Portobello','Chelsea','Battersea (new)'],
     title='Alley Cats Pizza: Restaurant Fit-Outs & Maintenance in London',
     meta='Case study: restaurant fit-outs, refurbishments and ongoing maintenance for Alley Cats Pizza in London, planned around service by HandyMatt London.',
     hero=W+'ac-restaurant-oven.jpg',
