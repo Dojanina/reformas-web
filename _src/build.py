@@ -78,7 +78,7 @@ def nav(active=''):
     def item(label, url, key):
         cur = ' aria-current="page"' if active == key else ''
         return f'<li><a href="{url}"{cur}>{label}</a></li>'
-    svc = [(s['name'], f"/services/{s['slug']}/") for s in SERVICES]
+    svc = [('Design your kitchen', '/kitchen-design/')] + [(s['name'], f"/services/{s['slug']}/") for s in SERVICES]
     sec = [(s['name'], f"/sectors/{s['slug']}/") for s in SECTORS]
     brand = '<a href="/" class="brand" aria-label="HandyMatt London home"><img class="b" src="/assets/logo-mark.png" alt="" width="30" height="41"><img class="w" src="/assets/logo-mark-white.png" alt="" width="30" height="41"><span><b>HANDYMATT LONDON</b><small>Design · Build · Joinery</small></span></a>'
     panel_svc = ''.join(f'<a href="{u}">{E(n)}</a>' for n, u in svc)
@@ -188,8 +188,8 @@ def gallery(files, cols='', label_from_projects=True):
     if not cols and len(items) % 3 == 0 and len(items) % 4 != 0: cols = 'c3'
     return f'<div class="pgrid {cols}">' + ''.join(items) + '</div>'
 
-def quote_form(heading='Request a quote', h='h2'):
-    opts = ''.join(f'<option>{E(s["name"])}</option>' for s in SERVICES)
+def quote_form(heading='Request a quote', h='h2', pre=None):
+    opts = '<option' + (' selected' if pre == 'kitchen' else '') + '>Kitchen design</option>' + ''.join(f'<option>{E(s["name"])}</option>' for s in SERVICES)
     return f'''<form class="form quote-form" id="quote" action="https://formspree.io/f/mblylvzr" method="POST">
   <input type="hidden" name="_subject" value="New quote request - handymattlondon.com">
   <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
@@ -224,6 +224,8 @@ def faq_block(faqs, title='Common questions'):
 def steps_block(steps, label='How it works', title='From first call to handover', dark=False):
     s = ''.join(f'<div class="rv"><b>{i+1:02d}</b><h3>{E(t)}</h3><p>{E(p)}</p></div>' for i, (t, p) in enumerate(steps))
     return f'<section class="sec{" dark" if dark else ""}"><div class="wrap"><p class="label">{label}</p><h2>{E(title)}</h2><div class="steps">{s}</div></div></section>'
+
+KITCHEN_LINK = '<p class="note"><b>Planning a new kitchen?</b> See how we design and build kitchens, with photos of our work: <a href="/kitchen-design/" style="color:var(--gold)">Design your kitchen with us →</a></p>'
 
 PROCESS = [('Consultation','Tell us about the project by phone, WhatsApp or the quote form. We visit and measure.'),
            ('Clear quote','A written, itemised price with no hidden extras, and a realistic programme.'),
@@ -272,6 +274,15 @@ def build_home():
   <div class="head-row"><div><p class="label">Services</p><h2>Everything under one roof</h2></div>
   <p class="lead">One team for design, surveying, joinery, building, plumbing, electrics and gas, from a single repair to a complete project.</p></div>
   <div class="cards">{''.join(svc_card(s) for s in SERVICES)}</div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="feature-client rv">
+    <img src="{W}bp-kitchen-green-island.jpg" alt="Green painted kitchen with island made by HandyMatt London" loading="lazy">
+    <div class="txt"><span class="badge">Kitchens</span><h3>Design your kitchen with us</h3>
+    <p>From the first sketch to the last handle: we plan the layout with you, build the units in our own workshop and fit everything with our own team.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-gold" href="/kitchen-design/">See our kitchens</a><a class="btn btn-light" href="/kitchen-design/#quote">Book a design visit</a></div></div>
+  </div>
 </div></section>
 
 <section class="sec soft"><div class="wrap split">
@@ -362,6 +373,7 @@ def build_services():
     <h2>What’s included</h2>
     {includes_list(s['includes'])}
     {note}
+    {KITCHEN_LINK if s['slug'] == 'kitchens-bathrooms' else ''}
     <h2>Sectors</h2>
     <div class="chips">{secs}</div>
   </div>
@@ -552,6 +564,42 @@ def build_contact():
          body, 'contact', hero=False, extra=crumbs_ld([('Home', '/'), ('Contact', '/contact/')]) + faq_ld(FAQS), prio='0.8')
 
 # ---------------------------------------------------------------- LEGAL & THANKS (keep their text, new layout)
+def build_kitchen():
+    K = KITCHEN; url = '/kitchen-design/'
+    body = banner('Design your kitchen with us', 'From the first sketch to the last handle: we design, build and install your kitchen, with bespoke units made in our own workshop.',
+                  W + 'w-green-kitchen.jpg', [('Home', '/'), ('Kitchen design', None)], 'Kitchens')
+    body += f'''<section class="sec"><div class="wrap body-grid">
+  <div class="prose">
+    <p>A good kitchen starts with how you use it. We visit, measure the room and listen to how you cook, entertain and live, then design a kitchen that fits the space, your style and your budget.</p>
+    <p>Because we have our own joinery workshop and our own plumbers, electricians and gas engineers, one team takes your kitchen from design to the finished room, with no chasing between suppliers and trades.</p>
+    <h2>What we design with you</h2>
+    {includes_list(K['decide'])}
+  </div>
+  {aside('Book a design visit', 'Tell us about your kitchen. Photos of the room and any ideas you like are a great start.')}
+</div></section>
+<section class="sec soft"><div class="wrap"><div class="head-row"><div><p class="label">Our work</p><h2>Kitchens we have designed and built</h2></div><a class="more" href="/projects/">All projects</a></div>
+{gallery(K['gallery'], 'c3')}</div></section>
+{steps_block(K['steps'], 'How it works', 'Your kitchen, from design to handover', dark=True)}
+{faq_block(K['faqs'], 'Kitchen questions')}
+<section class="sec soft" id="contact"><div class="wrap contact-grid">
+  <div>
+    <p class="label">Start your design</p><h2>Let’s design your kitchen</h2>
+    <p class="lead" style="margin-top:16px">Send us a few details and photos of the room. We’ll arrange a design visit and give you a clear, written quote.</p>
+    <ul class="contact-list">
+      <li><small>Phone & WhatsApp</small><a href="tel:{PHONE_INT}">{PHONE}</a></li>
+      <li><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+    </ul>
+  </div>
+  {quote_form('Book a design visit', pre='kitchen')}
+</div></section>'''
+    extra = crumbs_ld([('Home', '/'), ('Kitchen design', url)]) + faq_ld(K['faqs']) + ld({
+        "@context": "https://schema.org", "@type": "Service", "name": "Kitchen design and installation", "serviceType": "Kitchen design",
+        "description": "Bespoke kitchen design, manufacture and installation in London.", "url": SITE + url,
+        "areaServed": {"@type": "City", "name": "London"}, "provider": {"@id": SITE + "/#business"}})
+    page('kitchen-design/index.html', 'Design Your Kitchen With Us | Bespoke Kitchens London | HandyMatt',
+         'Design your kitchen with HandyMatt London: layout, style, storage and finishes planned with you, bespoke units made in our own workshop and fitted by our own team. Book a design visit.',
+         body, 'services', img=W + 'bp-kitchen-island-marble.jpg', extra=extra, prio='0.9')
+
 def build_simple():
     for name, title, meta, act in [('privacy', 'Privacy & Cookies Policy | HandyMatt London', 'How HandyMatt London uses your personal data. No cookies or tracking used.', ''),
                                    ('terms', 'Terms & Conditions | HandyMatt London', 'Terms and conditions for work carried out by Handymatt Ltd, trading as HandyMatt London.', ''),
@@ -576,5 +624,5 @@ def check_images():
     else: print('All referenced assets exist.')
 
 if __name__ == '__main__':
-    build_home(); build_services(); build_sectors(); build_projects(); build_about(); build_contact(); build_simple(); build_sitemap()
+    build_home(); build_services(); build_sectors(); build_projects(); build_about(); build_contact(); build_kitchen(); build_simple(); build_sitemap()
     print(len(PAGES), 'pages built'); check_images()

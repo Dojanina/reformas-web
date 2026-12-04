@@ -270,6 +270,8 @@ PROJECTS = [
   ('w-tv-unit.jpg','Bespoke TV cabinet','Bespoke joinery','bespoke'),
   ('bp-glass-staircase.jpg','Staircase with glass balustrade','Commercial','commercial'),
   ('bp-kitchen-green-island.jpg','Green kitchen with island','Kitchens','kitchens-bathrooms'),
+  ('bp-kitchen-sage-range.jpg','Range cooker & sage units','Kitchens','kitchens-bathrooms'),
+  ('bp-kitchen-shaker-cream.jpg','Cream shaker kitchen','Kitchens','kitchens-bathrooms'),
   ('ba-eaves-wardrobes.jpg','Loft eaves wardrobes','Before & after','bespoke'),
   ('ac-booth.jpg','Private dining booth','Alley Cats Pizza','commercial alleycats'),
   ('bp-alcove-media-shelving.jpg','Media wall & oak shelving','Bespoke joinery','bespoke'),
@@ -280,7 +282,7 @@ PROJECTS = [
 ]
 CATS = [('all','All'),('alleycats','Alley Cats Pizza'),('bespoke','Bespoke joinery'),('kitchens-bathrooms','Kitchens & bathrooms'),('commercial','Commercial'),('exterior','Flooring & exterior')]
 
-CLIENTS = [('Alley Cats Pizza','https://www.alleycatspizza.co.uk/'),('Chotto Matte','https://chotto-matte.com/london/'),('Noble Restaurant',None)]
+CLIENTS = [('Alley Cats Pizza','https://www.alleycatspizza.co.uk/'),('Chotto Matte','https://chotto-matte.com/london/'),('Noble Restaurant',None),('Titan Structural','https://www.titanstructural.co.uk/')]
 
 AREAS = ['Marylebone','Soho','Mayfair','Fitzrovia','Chelsea','Kensington','Notting Hill','Fulham','Battersea','Clapham','Wandsworth','Putney','Wimbledon','Richmond','Kingston','New Malden','Sutton','Cheam','Worcester Park','Epsom']
 
@@ -364,3 +366,26 @@ CASES = [
     services=['kitchens-bathrooms','plumbing','electrics'],
     photos=[('bp-bathroom-floating-vanity.jpg','Floating vanity')]),
 ]
+
+KITCHEN = dict(
+  gallery=[('bp-kitchen-island-marble.jpg','Kitchen with marble island'),('bp-kitchen-green-island.jpg','Green kitchen with island'),
+           ('bp-kitchen-sage-full.jpg','Sage shaker kitchen'),('bp-kitchen-green-larder.jpg','Tall larder & oven housing'),
+           ('bp-kitchen-sage-range.jpg','Range cooker & sage units'),('w-green-kitchen.jpg','Shaker kitchen & island'),
+           ('bp-kitchen-shaker-cream.jpg','Cream shaker kitchen'),('bp-blue-larder-cabinet.jpg','Painted larder cabinet'),
+           ('ba-green-kitchen.jpg','Before & after')],
+  decide=[('Layout & flow','Where you cook, prep, wash and sit, and how people move around the room.'),
+          ('Style & colour','Shaker, slab or handleless doors, painted or timber finishes, and the colour palette.'),
+          ('Storage','Tall larders, pull-outs, islands, wine racks and space for every appliance.'),
+          ('Worktops','Marble, quartz, timber or laminate, chosen for how you use the kitchen.'),
+          ('Appliances & services','Positions for the hob, oven, sink and dishwasher, with plumbing, electrics and gas planned in.'),
+          ('Lighting & finishes','Pendants, under-cabinet lighting, splashbacks, tiling and flooring.')],
+  steps=[('Design visit','We visit, measure the room and talk through how you cook, live and what you would like to change.'),
+         ('Your design','We draw up the layout, units, worktops and finishes, refine it with you and give you a fixed, written quote.'),
+         ('Made in our workshop','Bespoke units, larders and islands are built and painted in our own joinery workshop.'),
+         ('Fitted by our team','We install the kitchen with our own plumbing, electrics, gas and tiling, and leave it clean and ready to use.')],
+  faqs=[('Do I need to have a design before contacting you?','No. Most clients come to us with an idea, a few photos or a Pinterest board. We help you turn it into a layout and a design that fits your room and your budget.'),
+        ('Can you make a fully bespoke kitchen?','Yes. Units, larders, islands and shelving can be made to measure in our own workshop, painted in the colour you choose.'),
+        ('Can you fit a kitchen I have already bought?','Yes. We can install a kitchen you have bought elsewhere and add bespoke pieces where off-the-shelf units do not fit.'),
+        ('Do you handle the plumbing, electrics and gas?','Yes. Our own team moves pipework, adds circuits and lighting, and connects hobs and ovens, so you have one point of contact for the whole job.'),
+        ('How long does a new kitchen take?','It depends on the size of the kitchen and whether units are made to measure. Your quote includes a realistic programme with dates agreed before work starts.')],
+)
