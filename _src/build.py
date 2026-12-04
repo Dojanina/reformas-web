@@ -298,7 +298,7 @@ def build_home():
   <div class="feature-client rv">
     <img src="{W}ac-shopfront.jpg" alt="Alley Cats Pizza restaurant shopfront" loading="lazy">
     <div class="txt"><span class="badge">Featured client</span><h3>Alley Cats Pizza</h3>
-    <p>Our longest-standing hospitality client. We look after their London restaurants with fit-out works, repairs and ongoing maintenance, always carried out around service so the pizza keeps coming.</p>
+    <p>Our longest-standing hospitality client. We look after their London restaurants with fit-out works, repairs and ongoing maintenance, planned around service so trading is never interrupted.</p>
     <a class="btn btn-gold" style="margin-top:26px" href="/projects/alley-cats-pizza/">View the project</a></div>
   </div>
 </div></section>
@@ -430,7 +430,7 @@ def build_sectors():
             partner = '<p class="note">All claims and paperwork are handled by our partner <a href="https://www.titanstructural.co.uk" target="_blank" rel="noopener" style="color:var(--gold)">Titan Structural</a>.</p>'
             extra_block = '''<section class="sec" style="padding-top:0"><div class="wrap"><div class="feature-client rv" style="grid-template-columns:1fr">
   <div class="txt"><span class="badge">Insurance partner</span><h3>Titan Structural</h3>
-  <p>Titan Structural handle all the paperwork and management of insurance claims: the insurer, the loss adjuster and the claim itself. Our team carries out the repair work, from strip-out to the final coat of paint.</p>
+  <p>Titan Structural manage insurance claims in full, including all paperwork and liaison with insurers and loss adjusters. Our team carries out the repair works, from strip-out through to final decoration.</p>
   <a class="btn btn-gold" style="margin-top:26px" href="https://www.titanstructural.co.uk" target="_blank" rel="noopener">Visit titanstructural.co.uk</a></div></div>
 </div></section>'''
         body += f'''<section class="sec"><div class="wrap body-grid">
