@@ -423,10 +423,10 @@ def build_sectors():
             quote = f'<section class="sec soft quote-band"><div class="wrap"><blockquote><span class="mark" aria-hidden="true">“</span><p>{E(q)}</p><footer>{E(f)}</footer></blockquote></div></section>'
         partner = ''
         if s['slug'] == 'insurance':
-            partner = '<p class="note">All insurance repair work is managed by our partner <a href="https://www.titanstructural.co.uk" target="_blank" rel="noopener" style="color:var(--gold)">Titan Structural</a>.</p>'
+            partner = '<p class="note">All claims and paperwork are handled by our partner <a href="https://www.titanstructural.co.uk" target="_blank" rel="noopener" style="color:var(--gold)">Titan Structural</a>.</p>'
             extra_block = '''<section class="sec" style="padding-top:0"><div class="wrap"><div class="feature-client rv" style="grid-template-columns:1fr">
   <div class="txt"><span class="badge">Insurance partner</span><h3>Titan Structural</h3>
-  <p>Titan Structural manage our insurance repairs from start to finish: working with insurers and loss adjusters, assessing damage, and handling structural repairs and subsidence. Our team then carries out the reinstatement works, from strip-out to the final coat of paint.</p>
+  <p>Titan Structural handle all the paperwork and management of insurance claims: the insurer, the loss adjuster and the claim itself. Our team carries out the repair work, from strip-out to the final coat of paint.</p>
   <a class="btn btn-gold" style="margin-top:26px" href="https://www.titanstructural.co.uk" target="_blank" rel="noopener">Visit titanstructural.co.uk</a></div></div>
 </div></section>'''
         body += f'''<section class="sec"><div class="wrap body-grid">
@@ -502,7 +502,7 @@ def build_about():
 <p class="lead" style="margin-top:16px">We combine our teams and experience to deliver bespoke carpentry, insurance repair works, complete refurbishments and property maintenance across London and the South East.</p>
 <div class="partners">
   <a href="https://saavedracarpenter.com" target="_blank" rel="noopener"><h3>Saavedra Carpentry Designs</h3><p>Bespoke carpentry and joinery design.</p><span class="more" style="margin-top:14px">saavedracarpenter.com</span></a>
-  <a href="https://www.titanstructural.co.uk" target="_blank" rel="noopener"><h3>Titan Structural</h3><p>Manage all our insurance repair work, including structural repairs and subsidence.</p><span class="more" style="margin-top:14px">titanstructural.co.uk</span></a>
+  <a href="https://www.titanstructural.co.uk" target="_blank" rel="noopener"><h3>Titan Structural</h3><p>Handle all the paperwork and management of insurance claims. We do the repair work.</p><span class="more" style="margin-top:14px">titanstructural.co.uk</span></a>
 </div></div></section>
 <section class="sec"><div class="wrap"><p class="label">Areas covered</p><h2>Central, West and South West London</h2><p class="lead" style="margin-top:16px">Based in South West London and working across the capital. Not sure if we cover you? Just ask.</p><ul class="areas">{areas}</ul></div></section>
 {cta_band()}'''
